@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyond the Veil</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:radial-gradient(ellipse at top,#40202b,#151116 65%);
+ color:#eadbbd;font-family:Georgia,serif;
+ text-align:center;padding:35px 18px;
+}
+.container{max-width:650px;margin:auto}
+h1{font-size:clamp(38px,9vw,65px);color:#d4ae69;letter-spacing:3px}
+.subtitle{color:#bba98d;letter-spacing:3px;font-size:12px}
+.line{width:90px;border-top:1px solid #a98752;margin:25px auto}
+p{line-height:1.8;color:#d0c1a8}
+button{
+ background:#6c3442;color:#f3dfbd;border:1px solid #b18b55;
+ padding:14px 24px;font-family:Georgia;font-size:16px;
+ cursor:pointer;margin:12px;border-radius:3px;
+}
+button:hover{background:#8b4555}
+.hidden{display:none}
+.card{
+ border:1px solid #806644;background:#211a20;
+ padding:22px;margin:14px 0;border-radius:5px;
+ cursor:pointer;text-align:left;
+}
+.card h3{color:#d5b274;margin:0 0 8px}
+.card small{color:#b8a58c}
+.card.locked{opacity:.4;cursor:not-allowed}
+#story{white-space:pre-line}
+</style>
+</head>
+<body>
+<div class="container">
+<section id="intro">
+<div class="subtitle">AN ADVENTURE INTO THE UNKNOWN</div>
+<h1>BEYOND<br>THE VEIL</h1>
+<div class="line"></div>
+<p>
+The realm has been waiting.<br>
+Six trials stand between you and the unknown.<br>
+Some will test your mind. Some will test your curiosity.<br>
+And one will reveal why this journey found you.
+</p>
+<p><i>Your adventure begins now.</i></p>
+<button onclick="startGame()">ENTER THE REALM</button>
+</section>
+
+<section id="game" class="hidden">
+<div class="subtitle">THE FORGOTTEN REALM</div>
+<h1 style="font-size:35px">YOUR JOURNEY</h1>
+<p>THE UNKNOWN TRAVELER · LEVEL 1</p>
+<p>XP: <span id="xp">0</span> / 600</p>
+<div style="background:#493943;height:8px;border-radius:8px">
+<div id="progress" style="background:#d4ae69;width:0%;height:8px"></div>
+</div>
+<div id="missions"></div>
+<p id="story"></p>
+<button onclick="backToMap()">RETURN TO MAP</button>
+</section>
+</div>
+
+<script>
+const missions=[
+["THE AWAKENING",50,"The gates are open. You have taken your first step into the forgotten realm. Curiosity is your greatest weapon."],
+["MIND OF SHADOWS",100,"A shadow whispers: What has keys but cannot open locks?"],
+["THE HUNT",100,"Your first hunt begins. Find three things in your world that make you curious. Then return with your discoveries."],
+["THE LOST RELIC",75,"A lost relic belongs to the one who finds beauty in unexpected places. Your reward: a little reminder to keep exploring."],
+["UNKNOWN LANDS",100,"Find a place in the world you have never heard of. Discover one surprising fact about it."],
+["THE FINAL SECRET",175,"You made it beyond the veil. Some journeys are not about the destination, but the people and discoveries along the way. Thank you for accepting this little adventure. — A Mysterious Stranger"]
+];
+let completed=JSON.parse(localStorage.getItem("completed")||"[]");
+let xp=completed.reduce((sum,i)=>sum+missions[i][1],0);
+function startGame(){
+ document.getElementById("intro").classList.add("hidden");
+ document.getElementById("game").classList.remove("hidden");
+ render();
+}
+function render(){
+ document.getElementById("xp").textContent=xp;
+ document.getElementById("progress").style.width=(xp/600*100)+"%";
+ let html="";
+ missions.forEach((m,i)=>{
+ let locked=i===5&&completed.length<5;
+ html+=`<div class="card ${locked?'locked':''}" onclick="openMission(${i})">
+ <h3>${completed.includes(i)?"✓ ":""}${m[0]}</h3>
+ <small>${locked?"LOCKED · COMPLETE THE FIRST FIVE TRIALS":completed.includes(i)?"COMPLETED":m[1]+" XP"}</small>
+ </div>`;
+ });
+ document.getElementById("missions").innerHTML=html;
+}
+function openMission(i){
+ if(i===5&&completed.length<5)return;
+ let m=missions[i];
+ let answer="";
+ if(i===1){
+ answer=prompt("Solve the riddle: What has keys but cannot open locks?");
+ if(answer===null)return;
+ if(!["piano","a piano"].includes(answer.trim().toLowerCase())){
+ alert("The shadows remain. Hint: It makes music.");
+ return;
+ }
+ }else{
+ alert(m[2]);
+ }
+ if(!completed.includes(i)){
+ completed.push(i);
+ xp+=m[1];
+ localStorage.setItem("completed",JSON.stringify(completed));
+ render();
+ alert("TRIAL COMPLETED · +"+m[1]+" XP");
+ }
+}
+function backToMap(){
+ document.getElementById("story").textContent="";
+ render();
+}
+render();
+</script>
+</body>
+</html>
