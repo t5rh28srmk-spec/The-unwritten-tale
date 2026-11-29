@@ -3,194 +3,540 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#09090d">
 <title>The Unwritten Tale</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#100e12;color:#e8dcc5;
- font-family:Georgia,serif;text-align:center;
- min-height:100vh;padding:25px 16px;
- background-image:radial-gradient(ellipse at 50% 0%,#49232d 0%,#21151d 40%,#100e12 85%);
+* {
+  box-sizing: border-box;
 }
-.container{max-width:680px;margin:auto}
-.eyebrow{font-size:10px;letter-spacing:5px;color:#b99560}
-h1{font-size:clamp(38px,9vw,66px);line-height:1.05;color:#d8b779;letter-spacing:3px;margin:22px 0}
-h2{color:#d8b779;font-size:23px}
-p{line-height:1.9;color:#c8b99f}
-.rule{width:90px;border-top:1px solid #98734b;margin:24px auto}
-.hero{padding:55px 10px 35px}
-.symbol{font-size:62px;color:#b58c59;margin:25px}
-button{
- background:#65313d;color:#f3e5c9;border:1px solid #b18b56;
- padding:14px 23px;font-family:Georgia,serif;font-size:14px;
- letter-spacing:1px;margin:10px 4px;cursor:pointer
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #08090d;
+  color: #eee;
+  font-family: Georgia, serif;
 }
-button:hover{background:#854653}
-.hidden{display:none!important}
-.panel{
- border:1px solid #74563e;background:rgba(26,20,25,.88);
- padding:22px;margin:18px 0;border-radius:4px
+
+button {
+  font: inherit;
+  cursor: pointer;
 }
-.stats{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap;margin:20px 0}
-.stat{font-size:12px;color:#bda987}
-.stat strong{display:block;color:#dfc18b;font-size:20px;margin-top:7px}
-.progress{height:7px;background:#49323a;margin:15px 0 25px}
-#progressBar{height:7px;width:0;background:#d1ad70;transition:.4s}
-.mission{
- text-align:left;border:1px solid #594239;
- background:linear-gradient(120deg,#292027,#19151a);
- padding:17px;margin:12px 0;cursor:pointer;
- display:flex;justify-content:space-between;align-items:center;gap:10px
+
+#game {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #09090d;
 }
-.mission h3{font-size:15px;color:#d6b579;margin:0 0 7px}
-.mission small{color:#a99a84;font-size:11px}
-.mission .seal{font-size:23px;color:#d3b276}
-.mission.locked{opacity:.4;cursor:not-allowed}
-input{
- width:100%;padding:14px;background:#171218;
- color:#eee0c7;border:1px solid #8c704b;
- font-family:Georgia;font-size:16px;margin:15px 0
+
+#scene {
+  position: absolute;
+  inset: 0;
+  background-image: url("throne-hall.png");
+  background-size: cover;
+  background-position: center;
 }
-#missionText{white-space:pre-line}
-footer{font-size:11px;color:#8e7965;letter-spacing:2px;margin:35px 0}
+
+#shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      #05060a88,
+      transparent 30%,
+      transparent 70%,
+      #05060acc
+    );
+}
+
+#brand {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  color: #e6c77f;
+  font-size: clamp(16px, 3vw, 27px);
+  letter-spacing: .1em;
+  text-shadow: 0 2px 8px #000;
+}
+
+#objective {
+  position: absolute;
+  top: 75px;
+  left: 15px;
+  width: min(340px, 60vw);
+  padding: 12px;
+  background: #17130eea;
+  border: 1px solid #a17d47;
+  border-radius: 7px;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+#objective strong {
+  display: block;
+  color: #e6c77f;
+  margin-bottom: 5px;
+}
+
+#focus, #hint, #pause {
+  position: absolute;
+  background: #100e0be8;
+  color: #f2d18c;
+  border: 1px solid #c39b57;
+  padding: 11px 15px;
+  border-radius: 25px;
+}
+
+#focus {
+  left: 15px;
+  bottom: 100px;
+}
+
+#hint {
+  right: 15px;
+  bottom: 100px;
+}
+
+#pause {
+  right: 15px;
+  top: 15px;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+}
+
+.hotspot {
+  position: absolute;
+  border: 2px solid transparent;
+  background: transparent;
+  border-radius: 12px;
+}
+
+.hotspot.visible {
+  border-color: #f4cf76;
+  background: #ffdf7a22;
+  box-shadow: 0 0 25px 8px #f4b94466;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 30px 12px #f4b94499;
+  }
+}
+
+/* Dragon relief */
+#dragon {
+  left: 39%;
+  top: 9%;
+  width: 23%;
+  height: 35%;
+}
+
+/* Hidden floor stone */
+#floorstone {
+  left: 36%;
+  top: 72%;
+  width: 29%;
+  height: 19%;
+}
+
+/* Hidden box */
+#chest {
+  left: 73%;
+  top: 64%;
+  width: 12%;
+  height: 17%;
+}
+
+/* Ancient urn */
+#urn {
+  right: 1%;
+  top: 60%;
+  width: 10%;
+  height: 24%;
+}
+
+#inventory {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  padding: 10px 18px;
+  background: #09090ddd;
+  border: 1px solid #a17d47;
+  border-radius: 8px;
+  color: #e6c77f;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+#inventory span {
+  color: white;
+}
+
+#modal {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: #030408cc;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 10;
+}
+
+#panel {
+  width: min(520px, 100%);
+  padding: 24px;
+  background: linear-gradient(145deg, #282019, #0d0e12);
+  border: 1px solid #b18b4c;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 10px 50px #000;
+}
+
+#panel h2 {
+  color: #e2bf79;
+  font-weight: normal;
+  letter-spacing: .08em;
+}
+
+#panel p {
+  line-height: 1.7;
+}
+
+#actions button {
+  margin: 6px;
+  padding: 10px 17px;
+  border: 1px solid #bd914c;
+  border-radius: 5px;
+  background: #17120d;
+  color: #f2d28d;
+}
+
+@media (orientation: portrait) {
+  #dragon {
+    left: 34%;
+    top: 18%;
+    width: 33%;
+    height: 27%;
+  }
+
+  #floorstone {
+    left: 23%;
+    top: 71%;
+    width: 54%;
+    height: 19%;
+  }
+
+  #chest {
+    left: 68%;
+    top: 62%;
+    width: 20%;
+    height: 17%;
+  }
+
+  #urn {
+    right: 0;
+    top: 60%;
+    width: 13%;
+    height: 24%;
+  }
+}
 </style>
 </head>
+
 <body>
-<div class="container">
 
-<section id="intro" class="hero">
- <div class="eyebrow">AN ADVENTURE INTO THE UNKNOWN</div>
- <div class="symbol">♜</div>
- <h1>THE<br>UNWRITTEN TALE</h1>
- <div class="rule"></div>
- <p>
- Some stories are written.<br>
- Others are waiting to be discovered.<br><br>
- Six trials stand between you and the unknown.<br>
- Are you curious enough to begin?
- </p>
- <button onclick="startGame()">ENTER THE REALM</button>
- <footer>✦ YOUR STORY BEGINS HERE ✦</footer>
-</section>
+<div id="game">
 
-<section id="game" class="hidden">
- <div class="eyebrow">THE FORGOTTEN REALM</div>
- <h1 style="font-size:36px">THE JOURNEY</h1>
- <p>THE UNKNOWN TRAVELER</p>
+  <div id="scene"></div>
+  <div id="shade"></div>
 
- <div class="panel">
-  <div class="stats">
-   <div class="stat">PLAYER LEVEL<strong id="level">01</strong></div>
-   <div class="stat">EXPERIENCE<strong id="xp">0 XP</strong></div>
-   <div class="stat">TRIALS<strong id="count">0 / 6</strong></div>
+  <div id="brand">
+    THE UNWRITTEN TALE
   </div>
-  <div class="progress"><div id="progressBar"></div></div>
-  <div class="eyebrow">YOUR DESTINY AWAITS</div>
- </div>
 
- <h2>✦ Choose Your Path ✦</h2>
- <div id="missions"></div>
+  <button id="pause">Ⅱ</button>
 
- <div id="missionPanel" class="panel hidden">
-  <div class="eyebrow" id="missionNumber"></div>
-  <h2 id="missionTitle"></h2>
-  <div class="rule"></div>
-  <p id="missionText"></p>
-  <div id="answerArea"></div>
-  <button id="completeBtn" onclick="completeMission()">CLAIM YOUR REWARD</button>
-  <button onclick="closeMission()" style="background:#292027">BACK TO MAP</button>
- </div>
+  <div id="objective">
+    <strong>CURRENT OBJECTIVE</strong>
+    <span id="objectiveText">
+      Explore the throne hall and find something unusual.
+    </span>
+  </div>
 
- <button onclick="restartGame()" style="background:#292027;font-size:11px">RESTART JOURNEY</button>
- <footer>A MYSTERIOUS STRANGER</footer>
-</section>
+  <button id="dragon" class="hotspot"
+    aria-label="Dragon relief"></button>
+
+  <button id="floorstone" class="hotspot"
+    aria-label="Hidden floor stone"></button>
+
+  <button id="chest" class="hotspot"
+    aria-label="Hidden box"></button>
+
+  <button id="urn" class="hotspot"
+    aria-label="Ancient urn"></button>
+
+  <button id="focus">◉ FOCUS</button>
+
+  <button id="hint">✧ HINT</button>
+
+  <div id="inventory">
+    INVENTORY · <span id="inventoryText">Empty</span>
+  </div>
+
+  <div id="modal">
+    <div id="panel">
+      <h2 id="modalTitle"></h2>
+      <p id="modalText"></p>
+      <div id="actions"></div>
+    </div>
+  </div>
+
 </div>
 
 <script>
-const trials=[
- {name:"THE AWAKENING",xp:50,desc:"The gates open before you.\n\nYou have entered a forgotten realm, where every shadow hides a story.\n\nYour first discovery is simple: curiosity is your greatest weapon."},
- {name:"MIND OF SHADOWS",xp:100,desc:"A voice emerges from the darkness:\n\nI have keys but no locks. I have space but no rooms. You can enter, but you cannot go outside.\n\nWhat am I?",riddle:true},
- {name:"THE HUNT",xp:100,desc:"A true explorer sees wonders where others see ordinary things.\n\nYour challenge: Find three unusual or interesting things around you. Give each one a mysterious name.\n\nEvery discovery begins with attention."},
- {name:"THE LOST RELIC",xp:75,desc:"You found an ancient chest.\n\nInside lies an invisible relic: a reminder that the best treasures are often unexpected.\n\nMay you always find something worth discovering."},
- {name:"UNKNOWN LANDS",xp:100,desc:"Beyond this realm lies a world full of forgotten places.\n\nYour challenge: Discover a real place somewhere in the world that you have never heard of.\n\nFind one surprising fact about it. The world is bigger than we imagine."},
- {name:"THE FINAL SECRET",xp:175,desc:"You crossed the shadows. You solved the riddles. You followed your curiosity.\n\nBut perhaps the real treasure was never hidden in a chest.\n\nIt was the journey itself — and the person curious enough to take it.\n\nThank you for becoming part of this little story.\n\n— A Mysterious Stranger"}
-];
+const $ = id => document.getElementById(id);
 
-let completed=JSON.parse(localStorage.getItem("taleDone")||"[]");
-let current=-1;
-let answerCorrect=false;
+const state = {
+  focus: false,
+  dragonActivated: false,
+  floorFound: false,
+  boxFound: false
+};
 
-function totalXP(){
- return completed.reduce((s,i)=>s+trials[i].xp,0);
+function closeModal() {
+  $("modal").style.display = "none";
 }
-function startGame(){
- document.getElementById("intro").classList.add("hidden");
- document.getElementById("game").classList.remove("hidden");
- render();
+
+function showModal(title, message, buttons = [
+  ["Continue", closeModal]
+]) {
+  $("modalTitle").textContent = title;
+  $("modalText").textContent = message;
+
+  $("actions").replaceChildren();
+
+  buttons.forEach(([label, action]) => {
+    const button = document.createElement("button");
+    button.textContent = label;
+    button.addEventListener("click", action);
+    $("actions").appendChild(button);
+  });
+
+  $("modal").style.display = "flex";
 }
-function render(){
- const xp=totalXP();
- document.getElementById("xp").textContent=xp+" XP";
- document.getElementById("count").textContent=completed.length+" / 6";
- document.getElementById("level").textContent=String(Math.floor(xp/200)+1).padStart(2,"0");
- document.getElementById("progressBar").style.width=(xp/600*100)+"%";
- let html="";
- trials.forEach((t,i)=>{
-  const done=completed.includes(i);
-  const locked=i===5&&completed.length<5;
-  html+=`<div class="mission ${locked?'locked':''}" onclick="openMission(${i})">
-   <div><h3>${done?'✦ ':''}${t.name}</h3>
-   <small>${locked?'LOCKED · COMPLETE THE FIRST FIVE':done?'TRIAL COMPLETED':t.xp+' XP REWARD'}</small></div>
-   <div class="seal">${done?'✧':locked?'🔒':'♢'}</div>
-  </div>`;
- });
- document.getElementById("missions").innerHTML=html;
+
+function updateObjective(message) {
+  $("objectiveText").textContent = message;
 }
-function openMission(i){
- if(i===5&&completed.length<5)return;
- current=i;
- const t=trials[i];
- document.getElementById("missionPanel").classList.remove("hidden");
- document.getElementById("missionNumber").textContent="TRIAL "+(i+1)+" · "+t.xp+" XP";
- document.getElementById("missionTitle").textContent=t.name;
- document.getElementById("missionText").textContent=t.desc;
- document.getElementById("answerArea").innerHTML=t.riddle?
- '<input id="riddleAnswer" placeholder="Your answer...">':'';
- document.getElementById("completeBtn").classList.toggle("hidden",completed.includes(i));
- document.getElementById("missions").classList.add("hidden");
- document.getElementById("missionPanel").scrollIntoView({behavior:"smooth"});
+
+function setFocus(enabled) {
+  state.focus = enabled;
+
+  $("focus").textContent =
+    enabled ? "◉ FOCUS ON" : "◉ FOCUS";
+
+  ["dragon", "floorstone", "chest", "urn"].forEach(id => {
+    const available =
+      id !== "chest" || state.boxFound;
+
+    $(id).classList.toggle(
+      "visible",
+      enabled && available
+    );
+  });
 }
-function completeMission(){
- if(current<0)return;
- if(completed.includes(current))return;
- if(trials[current].riddle){
-  const a=document.getElementById("riddleAnswer").value.trim().toLowerCase();
-  if(!["keyboard","a keyboard"].includes(a)){
-   alert("The shadows reject your answer. Hint: You use it to type.");
-   return;
+
+/* FOCUS */
+$("focus").addEventListener("click", () => {
+  setFocus(!state.focus);
+});
+
+/* DRAGON RELIEF */
+$("dragon").addEventListener("click", () => {
+
+  if (!state.dragonActivated) {
+
+    state.dragonActivated = true;
+
+    updateObjective(
+      "A golden trace has appeared. Search the floor near the throne."
+    );
+
+    showModal(
+      "THE DRAGON RELIEF",
+      "You place your hand against the ancient dragon carving. Its eyes awaken with a faint golden light. Fine lines shimmer across the wall, and a hidden mechanism stirs beneath the floor.\n\nA deep voice echoes once:\n\n“One day, you will find your way home.”"
+    );
+
+  } else {
+
+    showModal(
+      "THE DRAGON RELIEF",
+      "The dragon's eyes have dimmed. A faint golden trace still leads away from the throne."
+    );
+
   }
- }
- completed.push(current);
- localStorage.setItem("taleDone",JSON.stringify(completed));
- alert("TRIAL COMPLETED · +"+trials[current].xp+" XP");
- closeMission();
- render();
-}
-function closeMission(){
- document.getElementById("missionPanel").classList.add("hidden");
- document.getElementById("missions").classList.remove("hidden");
- current=-1;
-}
-function restartGame(){
- if(confirm("Are you sure you want to restart your journey? All progress will be lost.")){
-  completed=[];
-  localStorage.removeItem("taleDone");
-  closeMission();
-  render();
- }
-}
-render();
+
+});
+
+/* HIDDEN FLOOR STONE */
+$("floorstone").addEventListener("click", () => {
+
+  if (!state.dragonActivated) {
+
+    showModal(
+      "THE MARBLE FLOOR",
+      "One stone looks slightly different from the others. The pattern around it seems incomplete."
+    );
+
+    return;
+  }
+
+  if (!state.floorFound) {
+
+    state.floorFound = true;
+    state.boxFound = true;
+
+    updateObjective(
+      "You found a concealed compartment. Inspect the old black box."
+    );
+
+    showModal(
+      "THE HIDDEN COMPARTMENT",
+      "You press the unusual stone. It sinks with a quiet click. A narrow compartment opens beneath the marble, revealing a small black wooden box framed with aged silver. A dragon emblem is engraved on its clasp."
+    );
+
+    if (state.focus) {
+      setFocus(true);
+    }
+
+  } else {
+
+    showModal(
+      "THE HIDDEN COMPARTMENT",
+      "The stone has shifted aside. The small black box is still waiting inside."
+    );
+
+  }
+
+});
+
+/* HIDDEN BOX */
+$("chest").addEventListener("click", () => {
+
+  if (!state.boxFound) {
+
+    showModal(
+      "AN OLD CHEST",
+      "A black wooden box with an aged silver dragon clasp. It seems connected to the mechanism hidden beneath the floor."
+    );
+
+  } else {
+
+    showModal(
+      "THE ANCIENT BOX",
+      "The box is now within reach. Its silver dragon clasp is sealed, and the mechanism is unfamiliar. You should examine it before trying to open it.",
+      [
+        [
+          "Examine the clasp",
+          () => {
+            showModal(
+              "THE DRAGON CLASP",
+              "Three faint grooves surround the dragon emblem. The box does not open yet. The way to unlock it has not been decided."
+            );
+          }
+        ],
+        ["Close", closeModal]
+      ]
+    );
+
+  }
+
+});
+
+/* ANCIENT URN */
+$("urn").addEventListener("click", () => {
+
+  showModal(
+    "THE ANCIENT URN",
+    "A cracked ceremonial urn stands beside the ruined steps. A thin layer of ash clings to its rim. Nothing moves inside."
+  );
+
+});
+
+/* HINT SYSTEM */
+$("hint").addEventListener("click", () => {
+
+  if (!state.dragonActivated) {
+
+    showModal(
+      "A QUIET WHISPER",
+      "Look behind the throne. The great dragon carved into the wall may hold the first clue."
+    );
+
+  } else if (!state.floorFound) {
+
+    showModal(
+      "A QUIET WHISPER",
+      "Follow the faint golden trace across the floor. One marble stone does not belong."
+    );
+
+  } else {
+
+    showModal(
+      "A QUIET WHISPER",
+      "The hidden box has a dragon clasp. Its opening mechanism remains a mystery."
+    );
+
+  }
+
+});
+
+/* PAUSE MENU */
+$("pause").addEventListener("click", () => {
+
+  showModal(
+    "PAUSED",
+    "The throne hall remains silent.",
+    [
+      ["Resume", closeModal],
+      [
+        "Restart scene",
+        () => {
+          state.focus = false;
+          state.dragonActivated = false;
+          state.floorFound = false;
+          state.boxFound = false;
+
+          setFocus(false);
+
+          updateObjective(
+            "Explore the throne hall and find something unusual."
+          );
+
+          closeModal();
+        }
+      ]
+    ]
+  );
+
+});
+
+/* INITIAL STATE */
+setFocus(false);
+
 </script>
 </body>
 </html>
