@@ -4,122 +4,191 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Beyond the Veil</title>
+<title>The Unwritten Tale</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;
- background:radial-gradient(ellipse at top,#40202b,#151116 65%);
- color:#eadbbd;font-family:Georgia,serif;
- text-align:center;padding:35px 18px;
+ margin:0;background:#100e12;color:#e8dcc5;
+ font-family:Georgia,serif;text-align:center;
+ min-height:100vh;padding:25px 16px;
+ background-image:radial-gradient(ellipse at 50% 0%,#49232d 0%,#21151d 40%,#100e12 85%);
 }
-.container{max-width:650px;margin:auto}
-h1{font-size:clamp(38px,9vw,65px);color:#d4ae69;letter-spacing:3px}
-.subtitle{color:#bba98d;letter-spacing:3px;font-size:12px}
-.line{width:90px;border-top:1px solid #a98752;margin:25px auto}
-p{line-height:1.8;color:#d0c1a8}
+.container{max-width:680px;margin:auto}
+.eyebrow{font-size:10px;letter-spacing:5px;color:#b99560}
+h1{font-size:clamp(38px,9vw,66px);line-height:1.05;color:#d8b779;letter-spacing:3px;margin:22px 0}
+h2{color:#d8b779;font-size:23px}
+p{line-height:1.9;color:#c8b99f}
+.rule{width:90px;border-top:1px solid #98734b;margin:24px auto}
+.hero{padding:55px 10px 35px}
+.symbol{font-size:62px;color:#b58c59;margin:25px}
 button{
- background:#6c3442;color:#f3dfbd;border:1px solid #b18b55;
- padding:14px 24px;font-family:Georgia;font-size:16px;
- cursor:pointer;margin:12px;border-radius:3px;
+ background:#65313d;color:#f3e5c9;border:1px solid #b18b56;
+ padding:14px 23px;font-family:Georgia,serif;font-size:14px;
+ letter-spacing:1px;margin:10px 4px;cursor:pointer
 }
-button:hover{background:#8b4555}
-.hidden{display:none}
-.card{
- border:1px solid #806644;background:#211a20;
- padding:22px;margin:14px 0;border-radius:5px;
- cursor:pointer;text-align:left;
+button:hover{background:#854653}
+.hidden{display:none!important}
+.panel{
+ border:1px solid #74563e;background:rgba(26,20,25,.88);
+ padding:22px;margin:18px 0;border-radius:4px
 }
-.card h3{color:#d5b274;margin:0 0 8px}
-.card small{color:#b8a58c}
-.card.locked{opacity:.4;cursor:not-allowed}
-#story{white-space:pre-line}
+.stats{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap;margin:20px 0}
+.stat{font-size:12px;color:#bda987}
+.stat strong{display:block;color:#dfc18b;font-size:20px;margin-top:7px}
+.progress{height:7px;background:#49323a;margin:15px 0 25px}
+#progressBar{height:7px;width:0;background:#d1ad70;transition:.4s}
+.mission{
+ text-align:left;border:1px solid #594239;
+ background:linear-gradient(120deg,#292027,#19151a);
+ padding:17px;margin:12px 0;cursor:pointer;
+ display:flex;justify-content:space-between;align-items:center;gap:10px
+}
+.mission h3{font-size:15px;color:#d6b579;margin:0 0 7px}
+.mission small{color:#a99a84;font-size:11px}
+.mission .seal{font-size:23px;color:#d3b276}
+.mission.locked{opacity:.4;cursor:not-allowed}
+input{
+ width:100%;padding:14px;background:#171218;
+ color:#eee0c7;border:1px solid #8c704b;
+ font-family:Georgia;font-size:16px;margin:15px 0
+}
+#missionText{white-space:pre-line}
+footer{font-size:11px;color:#8e7965;letter-spacing:2px;margin:35px 0}
 </style>
 </head>
 <body>
 <div class="container">
-<section id="intro">
-<div class="subtitle">AN ADVENTURE INTO THE UNKNOWN</div>
-<h1>BEYOND<br>THE VEIL</h1>
-<div class="line"></div>
-<p>
-The realm has been waiting.<br>
-Six trials stand between you and the unknown.<br>
-Some will test your mind. Some will test your curiosity.<br>
-And one will reveal why this journey found you.
-</p>
-<p><i>Your adventure begins now.</i></p>
-<button onclick="startGame()">ENTER THE REALM</button>
+
+<section id="intro" class="hero">
+ <div class="eyebrow">AN ADVENTURE INTO THE UNKNOWN</div>
+ <div class="symbol">♜</div>
+ <h1>THE<br>UNWRITTEN TALE</h1>
+ <div class="rule"></div>
+ <p>
+ Some stories are written.<br>
+ Others are waiting to be discovered.<br><br>
+ Six trials stand between you and the unknown.<br>
+ Are you curious enough to begin?
+ </p>
+ <button onclick="startGame()">ENTER THE REALM</button>
+ <footer>✦ YOUR STORY BEGINS HERE ✦</footer>
 </section>
 
 <section id="game" class="hidden">
-<div class="subtitle">THE FORGOTTEN REALM</div>
-<h1 style="font-size:35px">YOUR JOURNEY</h1>
-<p>THE UNKNOWN TRAVELER · LEVEL 1</p>
-<p>XP: <span id="xp">0</span> / 600</p>
-<div style="background:#493943;height:8px;border-radius:8px">
-<div id="progress" style="background:#d4ae69;width:0%;height:8px"></div>
-</div>
-<div id="missions"></div>
-<p id="story"></p>
-<button onclick="backToMap()">RETURN TO MAP</button>
+ <div class="eyebrow">THE FORGOTTEN REALM</div>
+ <h1 style="font-size:36px">THE JOURNEY</h1>
+ <p>THE UNKNOWN TRAVELER</p>
+
+ <div class="panel">
+  <div class="stats">
+   <div class="stat">PLAYER LEVEL<strong id="level">01</strong></div>
+   <div class="stat">EXPERIENCE<strong id="xp">0 XP</strong></div>
+   <div class="stat">TRIALS<strong id="count">0 / 6</strong></div>
+  </div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div class="eyebrow">YOUR DESTINY AWAITS</div>
+ </div>
+
+ <h2>✦ Choose Your Path ✦</h2>
+ <div id="missions"></div>
+
+ <div id="missionPanel" class="panel hidden">
+  <div class="eyebrow" id="missionNumber"></div>
+  <h2 id="missionTitle"></h2>
+  <div class="rule"></div>
+  <p id="missionText"></p>
+  <div id="answerArea"></div>
+  <button id="completeBtn" onclick="completeMission()">CLAIM YOUR REWARD</button>
+  <button onclick="closeMission()" style="background:#292027">BACK TO MAP</button>
+ </div>
+
+ <button onclick="restartGame()" style="background:#292027;font-size:11px">RESTART JOURNEY</button>
+ <footer>A MYSTERIOUS STRANGER</footer>
 </section>
 </div>
 
 <script>
-const missions=[
-["THE AWAKENING",50,"The gates are open. You have taken your first step into the forgotten realm. Curiosity is your greatest weapon."],
-["MIND OF SHADOWS",100,"A shadow whispers: What has keys but cannot open locks?"],
-["THE HUNT",100,"Your first hunt begins. Find three things in your world that make you curious. Then return with your discoveries."],
-["THE LOST RELIC",75,"A lost relic belongs to the one who finds beauty in unexpected places. Your reward: a little reminder to keep exploring."],
-["UNKNOWN LANDS",100,"Find a place in the world you have never heard of. Discover one surprising fact about it."],
-["THE FINAL SECRET",175,"You made it beyond the veil. Some journeys are not about the destination, but the people and discoveries along the way. Thank you for accepting this little adventure. — A Mysterious Stranger"]
+const trials=[
+ {name:"THE AWAKENING",xp:50,desc:"The gates open before you.\n\nYou have entered a forgotten realm, where every shadow hides a story.\n\nYour first discovery is simple: curiosity is your greatest weapon."},
+ {name:"MIND OF SHADOWS",xp:100,desc:"A voice emerges from the darkness:\n\nI have keys but no locks. I have space but no rooms. You can enter, but you cannot go outside.\n\nWhat am I?",riddle:true},
+ {name:"THE HUNT",xp:100,desc:"A true explorer sees wonders where others see ordinary things.\n\nYour challenge: Find three unusual or interesting things around you. Give each one a mysterious name.\n\nEvery discovery begins with attention."},
+ {name:"THE LOST RELIC",xp:75,desc:"You found an ancient chest.\n\nInside lies an invisible relic: a reminder that the best treasures are often unexpected.\n\nMay you always find something worth discovering."},
+ {name:"UNKNOWN LANDS",xp:100,desc:"Beyond this realm lies a world full of forgotten places.\n\nYour challenge: Discover a real place somewhere in the world that you have never heard of.\n\nFind one surprising fact about it. The world is bigger than we imagine."},
+ {name:"THE FINAL SECRET",xp:175,desc:"You crossed the shadows. You solved the riddles. You followed your curiosity.\n\nBut perhaps the real treasure was never hidden in a chest.\n\nIt was the journey itself — and the person curious enough to take it.\n\nThank you for becoming part of this little story.\n\n— A Mysterious Stranger"}
 ];
-let completed=JSON.parse(localStorage.getItem("completed")||"[]");
-let xp=completed.reduce((sum,i)=>sum+missions[i][1],0);
+
+let completed=JSON.parse(localStorage.getItem("taleDone")||"[]");
+let current=-1;
+let answerCorrect=false;
+
+function totalXP(){
+ return completed.reduce((s,i)=>s+trials[i].xp,0);
+}
 function startGame(){
  document.getElementById("intro").classList.add("hidden");
  document.getElementById("game").classList.remove("hidden");
  render();
 }
 function render(){
- document.getElementById("xp").textContent=xp;
- document.getElementById("progress").style.width=(xp/600*100)+"%";
+ const xp=totalXP();
+ document.getElementById("xp").textContent=xp+" XP";
+ document.getElementById("count").textContent=completed.length+" / 6";
+ document.getElementById("level").textContent=String(Math.floor(xp/200)+1).padStart(2,"0");
+ document.getElementById("progressBar").style.width=(xp/600*100)+"%";
  let html="";
- missions.forEach((m,i)=>{
- let locked=i===5&&completed.length<5;
- html+=`<div class="card ${locked?'locked':''}" onclick="openMission(${i})">
- <h3>${completed.includes(i)?"✓ ":""}${m[0]}</h3>
- <small>${locked?"LOCKED · COMPLETE THE FIRST FIVE TRIALS":completed.includes(i)?"COMPLETED":m[1]+" XP"}</small>
- </div>`;
+ trials.forEach((t,i)=>{
+  const done=completed.includes(i);
+  const locked=i===5&&completed.length<5;
+  html+=`<div class="mission ${locked?'locked':''}" onclick="openMission(${i})">
+   <div><h3>${done?'✦ ':''}${t.name}</h3>
+   <small>${locked?'LOCKED · COMPLETE THE FIRST FIVE':done?'TRIAL COMPLETED':t.xp+' XP REWARD'}</small></div>
+   <div class="seal">${done?'✧':locked?'🔒':'♢'}</div>
+  </div>`;
  });
  document.getElementById("missions").innerHTML=html;
 }
 function openMission(i){
  if(i===5&&completed.length<5)return;
- let m=missions[i];
- let answer="";
- if(i===1){
- answer=prompt("Solve the riddle: What has keys but cannot open locks?");
- if(answer===null)return;
- if(!["piano","a piano"].includes(answer.trim().toLowerCase())){
- alert("The shadows remain. Hint: It makes music.");
- return;
- }
- }else{
- alert(m[2]);
- }
- if(!completed.includes(i)){
- completed.push(i);
- xp+=m[1];
- localStorage.setItem("completed",JSON.stringify(completed));
- render();
- alert("TRIAL COMPLETED · +"+m[1]+" XP");
- }
+ current=i;
+ const t=trials[i];
+ document.getElementById("missionPanel").classList.remove("hidden");
+ document.getElementById("missionNumber").textContent="TRIAL "+(i+1)+" · "+t.xp+" XP";
+ document.getElementById("missionTitle").textContent=t.name;
+ document.getElementById("missionText").textContent=t.desc;
+ document.getElementById("answerArea").innerHTML=t.riddle?
+ '<input id="riddleAnswer" placeholder="Your answer...">':'';
+ document.getElementById("completeBtn").classList.toggle("hidden",completed.includes(i));
+ document.getElementById("missions").classList.add("hidden");
+ document.getElementById("missionPanel").scrollIntoView({behavior:"smooth"});
 }
-function backToMap(){
- document.getElementById("story").textContent="";
+function completeMission(){
+ if(current<0)return;
+ if(completed.includes(current))return;
+ if(trials[current].riddle){
+  const a=document.getElementById("riddleAnswer").value.trim().toLowerCase();
+  if(!["keyboard","a keyboard"].includes(a)){
+   alert("The shadows reject your answer. Hint: You use it to type.");
+   return;
+  }
+ }
+ completed.push(current);
+ localStorage.setItem("taleDone",JSON.stringify(completed));
+ alert("TRIAL COMPLETED · +"+trials[current].xp+" XP");
+ closeMission();
  render();
+}
+function closeMission(){
+ document.getElementById("missionPanel").classList.add("hidden");
+ document.getElementById("missions").classList.remove("hidden");
+ current=-1;
+}
+function restartGame(){
+ if(confirm("Are you sure you want to restart your journey? All progress will be lost.")){
+  completed=[];
+  localStorage.removeItem("taleDone");
+  closeMission();
+  render();
+ }
 }
 render();
 </script>
